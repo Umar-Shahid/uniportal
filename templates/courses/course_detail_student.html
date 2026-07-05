@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ course.code }} — UniPortal{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-0">{{ course.code }} — {{ course.name }}</h3>
+        <div class="text-muted">{{ course.semester.name }} · Instructor: {{ course.faculty.get_full_name|default:course.faculty.username|default:"TBA" }}</div>
+    </div>
+    <a href="{% url 'courses:student_dashboard' %}" class="btn btn-outline-secondary btn-sm">&larr; Back to Dashboard</a>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h5 class="fw-bold mb-3">Course Materials</h5>
+            <ul class="list-group list-group-flush">
+                {% for m in materials %}
+                <li class="list-group-item">
+                    <strong>{{ m.title }}</strong>
+                    {% if m.url %}<br><a href="{{ m.url }}" target="_blank" rel="noopener">{{ m.url }}</a>{% endif %}
+                    {% if m.content %}<div class="text-muted small mt-1">{{ m.content }}</div>{% endif %}
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted">No materials posted yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h5 class="fw-bold mb-3">Announcements</h5>
+            <ul class="list-group list-group-flush">
+                {% for a in announcements %}
+                <li class="list-group-item">
+                    <strong>{{ a.title }}</strong>
+                    <span class="text-muted small float-end">{{ a.posted_at|date:"M d, Y" }}</span>
+                    <div class="small mt-1">{{ a.body }}</div>
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted">No announcements yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

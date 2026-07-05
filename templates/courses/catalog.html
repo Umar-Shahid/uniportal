@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Course Catalog — UniPortal{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4">Course Catalog</h3>
+
+<div class="card p-3">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Code</th><th>Course</th><th>Department</th><th>Faculty</th>
+                    <th>Credits</th><th>Seats</th><th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for course in courses %}
+                <tr>
+                    <td>{{ course.code }}</td>
+                    <td>{{ course.name }}</td>
+                    <td>{{ course.department.code }}</td>
+                    <td>{{ course.faculty.get_full_name|default:course.faculty.username|default:"TBA" }}</td>
+                    <td>{{ course.credit_hours }}</td>
+                    <td>
+                        <span class="badge {% if course.is_full %}bg-danger{% else %}bg-success{% endif %}">
+                            {{ course.seats_available }}/{{ course.max_seats }} open
+                        </span>
+                    </td>
+                    <td>
+                        {% if course.id in my_course_ids %}
+                            <span class="badge bg-secondary">Enrolled</span>
+                        {% elif course.is_full %}
+                            <button class="btn btn-sm btn-outline-secondary" disabled>Full</button>
+                        {% else %}
+                            <form method="post" action="{% url 'courses:enroll' course.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-primary">Enroll</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="text-muted text-center py-4">No courses open in the active semester yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Faculty Dashboard — UniPortal{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4">Welcome, {{ user.get_full_name|default:user.username }}</h3>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card p-3">
+            <div class="text-muted small">My Courses</div>
+            <div class="fs-2 fw-bold">{{ my_courses|length }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <div class="text-muted small">Pending Grades</div>
+            <div class="fs-2 fw-bold">{{ pending_grades }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <div class="text-muted small">Recent Announcements</div>
+            <div class="fs-2 fw-bold">{{ recent_announcements|length }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="card p-3 mb-3">
+    <h5 class="fw-bold mb-3">My Courses</h5>
+    {% if my_courses %}
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr><th>Code</th><th>Course</th><th>Semester</th><th>Enrolled</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for course in my_courses %}
+                <tr>
+                    <td>{{ course.code }}</td>
+                    <td>{{ course.name }}</td>
+                    <td>{{ course.semester.name }}</td>
+                    <td>{{ course.seats_taken }}/{{ course.max_seats }}</td>
+                    <td><a href="{% url 'courses:roster' course.id %}" class="btn btn-sm btn-primary">Manage</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="text-muted mb-0">No courses assigned yet.</p>
+    {% endif %}
+</div>
+
+{% if recent_announcements %}
+<div class="card p-3">
+    <h5 class="fw-bold mb-3">Recent Announcements</h5>
+    <ul class="list-group list-group-flush">
+        {% for a in recent_announcements %}
+        <li class="list-group-item">
+            <strong>{{ a.title }}</strong> — {{ a.course.code }}
+            <span class="text-muted small float-end">{{ a.posted_at|date:"M d, Y" }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+{% endblock %}

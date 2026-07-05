@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ mode }} User — UniPortal{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4">{{ mode }} User{% if target %}: {{ target.username }}{% endif %}</h3>
+
+<div class="card p-4" style="max-width: 560px;">
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+            <label class="form-label">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|striptags }}</div>{% endif %}
+            {% if field.help_text %}<div class="text-muted small mt-1">{{ field.help_text }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">{{ mode }} User</button>
+        <a href="{% url 'accounts:user_list' %}" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ mode }} Course — UniPortal{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4">{{ mode }} Course</h3>
+<div class="card p-4" style="max-width: 560px;">
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+            <label class="form-label">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|striptags }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">{{ mode }} Course</button>
+        <a href="{% url 'courses:admin_course_list' %}" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

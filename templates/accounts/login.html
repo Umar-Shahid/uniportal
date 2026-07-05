@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Log in — UniPortal{% endblock %}
+{% block auth_content %}
+<div class="d-flex align-items-center justify-content-center vh-100" style="background-color: var(--uni-dark);">
+    <div class="card p-4 shadow" style="width: 360px;">
+        <h4 class="mb-1 fw-bold">UniPortal</h4>
+        <p class="text-muted mb-4">Sign in to your dashboard</p>
+
+        {% if form.errors %}
+            <div class="alert alert-danger py-2">Invalid username or password.</div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                {{ form.username }}
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                {{ form.password }}
+            </div>
+            <input type="hidden" name="next" value="{{ next }}">
+            <button type="submit" class="btn btn-primary w-100">Log in</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

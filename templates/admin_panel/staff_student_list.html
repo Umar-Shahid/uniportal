@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Students — UniPortal{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4">Students &amp; Enrollment Status</h3>
+
+<div class="card p-3 mb-3">
+    <form class="d-flex gap-2">
+        <select name="department" class="form-select form-select-sm" style="width: 220px;" onchange="this.form.submit()">
+            <option value="">All departments</option>
+            {% for d in departments %}
+            <option value="{{ d.id }}" {% if dept_filter == d.id|stringformat:"s" %}selected{% endif %}>{{ d.code }} — {{ d.name }}</option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
+
+<div class="card p-3">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr><th>Username</th><th>Name</th><th>Department</th><th>Courses Enrolled</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td>{{ s.username }}</td>
+                    <td>{{ s.get_full_name|default:"—" }}</td>
+                    <td>{{ s.department.code|default:"—" }}</td>
+                    <td>{{ s.enrollments.count }}</td>
+                    <td><a href="{% url 'courses:staff_manage_enrollment' s.id %}" class="btn btn-sm btn-outline-primary">Manage Enrollment</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-muted text-center py-4">No students found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

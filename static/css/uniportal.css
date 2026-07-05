@@ -1,0 +1,52 @@
+:root {
+    --uni-dark: #1a1d29;
+    --uni-dark-2: #232738;
+    --uni-accent: #4f6df5;
+}
+
+body { background-color: #f4f6f9; }
+
+#wrapper { min-height: 100vh; }
+
+.uni-sidebar {
+    width: 240px;
+    min-width: 240px;
+    background-color: var(--uni-dark);
+    color: #e2e4ee;
+}
+
+.uni-brand {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-decoration: none;
+}
+
+.uni-role-badge {
+    background-color: var(--uni-dark-2);
+    color: #9aa3c7;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.35rem 0.6rem;
+    border-radius: 0.375rem;
+    display: inline-block;
+}
+
+.uni-sidebar .nav-link {
+    color: #c3c7de;
+    border-radius: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.uni-sidebar .nav-link:hover { background-color: var(--uni-dark-2); color: #fff; }
+.uni-sidebar .nav-link.active { background-color: var(--uni-accent); color: #fff; }
+
+.uni-content { background-color: #f4f6f9; }
+
+.card { border: none; border-radius: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+
+@media (max-width: 768px) {
+    .uni-sidebar { width: 72px; min-width: 72px; }
+    .uni-brand, .uni-role-badge, .uni-sidebar .nav-link span.label { display: none; }
+}

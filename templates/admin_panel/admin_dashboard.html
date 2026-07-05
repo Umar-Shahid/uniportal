@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — UniPortal{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4">System Overview</h3>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card p-3">
+            <div class="text-muted small">Total Users</div>
+            <div class="fs-2 fw-bold">{{ total_users }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <div class="text-muted small">Total Courses</div>
+            <div class="fs-2 fw-bold">{{ total_courses }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <div class="text-muted small">Total Enrollments</div>
+            <div class="fs-2 fw-bold">{{ total_enrollments }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-7">
+        <div class="card p-3 h-100">
+            <h5 class="fw-bold mb-3">Enrollment by Course</h5>
+            <canvas id="enrollmentChart" height="180"></canvas>
+        </div>
+    </div>
+    <div class="col-md-5">
+        <div class="card p-3 h-100">
+            <h5 class="fw-bold mb-3">Grade Distribution</h5>
+            <canvas id="gradeChart" height="180"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="card p-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">Recent Audit Log Activity</h5>
+        <a href="{% url 'audit:log_viewer' %}" class="btn btn-sm btn-outline-primary">View Full Log</a>
+    </div>
+    <ul class="list-group list-group-flush">
+        {% for log in recent_logs %}
+        <li class="list-group-item d-flex justify-content-between">
+            <span><strong>{{ log.get_action_display }}</strong> — {{ log.detail }}</span>
+            <span class="text-muted small">{{ log.timestamp|date:"M d, Y H:i" }}</span>
+        </li>
+        {% empty %}
+        <li class="list-group-item text-muted">No activity recorded yet.</li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('enrollmentChart'), {
+    type: 'bar',
+    data: {
+        labels: {{ chart_labels|safe }},
+        datasets: [{
+            label: 'Students enrolled',
+            data: {{ chart_data|safe }},
+            backgroundColor: '#4f6df5',
+            borderRadius: 4,
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+    }
+});
+
+new Chart(document.getElementById('gradeChart'), {
+    type: 'pie',
+    data: {
+        labels: {{ grade_labels|safe }},
+        datasets: [{
+            data: {{ grade_data|safe }},
+            backgroundColor: ['#4f6df5', '#22c55e', '#f59e0b', '#ef4444', '#6b7280'],
+        }]
+    },
+    options: { responsive: true }
+});
+</script>
+{% endblock %}

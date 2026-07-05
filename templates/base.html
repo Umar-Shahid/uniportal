@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}UniPortal{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/uniportal.css' %}">
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="d-flex" id="wrapper">
+    <nav class="uni-sidebar d-flex flex-column p-3">
+        <a href="{% url 'accounts:dashboard_router' %}" class="uni-brand mb-4">UniPortal</a>
+        <div class="uni-role-badge mb-3">{{ user.get_role_display }}</div>
+        <ul class="nav nav-pills flex-column mb-auto">
+            {% if user.role == "student" %}
+                <li class="nav-item"><a href="{% url 'courses:student_dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'student_dashboard' %}active{% endif %}">Dashboard</a></li>
+                <li class="nav-item"><a href="{% url 'courses:catalog' %}" class="nav-link {% if request.resolver_match.url_name == 'catalog' %}active{% endif %}">Course Catalog</a></li>
+                <li class="nav-item"><a href="{% url 'courses:transcript' %}" class="nav-link {% if request.resolver_match.url_name == 'transcript' %}active{% endif %}">Transcript</a></li>
+            {% elif user.role == "faculty" %}
+                <li class="nav-item"><a href="{% url 'courses:faculty_dashboard' %}" class="nav-link active">Dashboard</a></li>
+            {% elif user.role == "admin" %}
+                <li class="nav-item"><a href="{% url 'courses:admin_dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">Dashboard</a></li>
+                <li class="nav-item"><a href="{% url 'accounts:user_list' %}" class="nav-link {% if request.resolver_match.url_name == 'user_list' %}active{% endif %}">Users</a></li>
+                <li class="nav-item"><a href="{% url 'accounts:department_list' %}" class="nav-link {% if request.resolver_match.url_name == 'department_list' %}active{% endif %}">Departments</a></li>
+                <li class="nav-item"><a href="{% url 'courses:semester_list' %}" class="nav-link {% if request.resolver_match.url_name == 'semester_list' %}active{% endif %}">Semesters</a></li>
+                <li class="nav-item"><a href="{% url 'courses:admin_course_list' %}" class="nav-link {% if request.resolver_match.url_name == 'admin_course_list' %}active{% endif %}">Courses</a></li>
+                <li class="nav-item"><a href="{% url 'audit:log_viewer' %}" class="nav-link {% if request.resolver_match.url_name == 'log_viewer' %}active{% endif %}">Audit Log</a></li>
+                <li class="nav-item"><a href="{% url 'admin:index' %}" class="nav-link">Django Admin</a></li>
+            {% elif user.role == "staff" %}
+                <li class="nav-item"><a href="{% url 'courses:staff_dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'staff_dashboard' %}active{% endif %}">Dashboard</a></li>
+                <li class="nav-item"><a href="{% url 'courses:staff_student_list' %}" class="nav-link {% if request.resolver_match.url_name == 'staff_student_list' %}active{% endif %}">Students</a></li>
+                <li class="nav-item"><a href="{% url 'courses:staff_report' %}" class="nav-link {% if request.resolver_match.url_name == 'staff_report' %}active{% endif %}">Enrollment Report</a></li>
+            {% endif %}
+        </ul>
+        <form action="{% url 'accounts:logout' %}" method="post" class="mt-auto">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-light w-100 btn-sm">Log out</button>
+        </form>
+    </nav>
+
+    <main class="flex-grow-1 uni-content">
+        <div class="container-fluid py-4 px-4">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+</div>
+{% else %}
+    {% block auth_content %}{% endblock %}
+{% endif %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

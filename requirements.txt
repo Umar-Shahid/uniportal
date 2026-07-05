@@ -1,0 +1,24 @@
+# Core framework
+Django==5.2.15
+
+# REST API + JWT auth
+djangorestframework==3.16.1
+djangorestframework-simplejwt==5.5.1
+django-cors-headers==4.7.0
+
+# Config / environment variables
+python-decouple==3.8
+
+# Database
+psycopg2-binary==2.9.10
+dj-database-url==2.3.0
+
+# Static files (production)
+whitenoise==6.9.0
+
+# Production server
+gunicorn==23.0.0
+
+# Email (password reset) - uses Django's built-in backend, no extra package needed
+
+# Charts data handling (server-side aggregation only; Chart.js is loaded via CDN in templates)

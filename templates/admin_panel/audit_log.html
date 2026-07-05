@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Audit Log — UniPortal{% endblock %}
+{% block content %}
+<h3 class="fw-bold mb-4">Audit Log</h3>
+
+<div class="card p-3 mb-3">
+    <form class="d-flex gap-2">
+        <select name="action" class="form-select form-select-sm" style="width: 220px;" onchange="this.form.submit()">
+            <option value="">All actions</option>
+            {% for value, label in action_choices %}
+            <option value="{{ value }}" {% if action_filter == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
+
+<div class="card p-3">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr><th>Timestamp</th><th>User</th><th>Action</th><th>Detail</th><th>IP Address</th></tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.timestamp|date:"M d, Y H:i:s" }}</td>
+                    <td>{{ log.user.username|default:"—" }}</td>
+                    <td><span class="badge bg-secondary">{{ log.get_action_display }}</span></td>
+                    <td>{{ log.detail }}</td>
+                    <td>{{ log.ip_address|default:"—" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-muted text-center py-4">No log entries yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

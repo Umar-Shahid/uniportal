@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Courses — UniPortal{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold mb-0">All Courses</h3>
+    <a href="{% url 'courses:admin_course_create' %}" class="btn btn-primary btn-sm">+ New Course</a>
+</div>
+<div class="card p-3">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr><th>Code</th><th>Name</th><th>Department</th><th>Semester</th><th>Faculty</th><th>Seats</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for course in courses %}
+                <tr>
+                    <td>{{ course.code }}</td>
+                    <td>{{ course.name }}</td>
+                    <td>{{ course.department.code }}</td>
+                    <td>{{ course.semester.name }}</td>
+                    <td>{{ course.faculty.username|default:"Unassigned" }}</td>
+                    <td>{{ course.seats_taken }}/{{ course.max_seats }}</td>
+                    <td>
+                        <a href="{% url 'courses:admin_course_update' course.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a href="{% url 'courses:admin_course_delete' course.id %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="text-muted text-center py-4">No courses yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
